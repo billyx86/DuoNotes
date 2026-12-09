@@ -25,6 +25,7 @@ struct CardListView: View {
     @Query(sort: \Flashcard.createdAt) private var cards: [Flashcard]
     @State private var isReviewing = false
     @State private var editingCard: Flashcard?
+    @State private var editingIsNew = false
     
     var body: some View {
         NavigationStack {
@@ -34,13 +35,17 @@ struct CardListView: View {
                     Text(card.back).foregroundStyle(.secondary)
                 }
                 .contentShape(.rect)
-                .onTapGesture { editingCard = card }
+                .onTapGesture {
+                    editingIsNew = false
+                    editingCard = card
+                }
             }
             .navigationTitle("Cards (\(cards.count))")
             .toolbar {
                 Button("Add", systemImage: "plus") {
                     let card = Flashcard(front: "", back: "")
                     context.insert(card)
+                    editingIsNew = true
                     editingCard = card
                 }
                 Button("Review", systemImage: "rectangle.on.rectangle.angled") {
@@ -50,7 +55,7 @@ struct CardListView: View {
                     ReviewView(cards: cards)
                 }
                 .sheet(item: $editingCard) { card in
-                    CardEditorView(card: card)
+                    CardEditorView(card: card, isNew: editingIsNew)
                 }
             }
         }
