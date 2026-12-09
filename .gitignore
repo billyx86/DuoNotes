@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode / Swift build artifacts
+DerivedData/
+build/
+.build/
+*.moved-oserror
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+.playground/
+*.xcscmblueprint
+.xcscmblueprint
+
+# Xcode user state (preserving currently tracked xcschememanagement.plist)
+*.xcuserstate
+xcuserdata/*
+*.xcuserdatad
+!DuoNotes.xcodeproj/xcuserdata/billyking.xcuserdatad/
+DuoNotes.xcodeproj/xcuserdata/billyking.xcuserdatad/*
+!DuoNotes.xcodeproj/xcuserdata/billyking.xcuserdatad/xcschemes/
+DuoNotes.xcodeproj/xcuserdata/billyking.xcuserdatad/xcschemes/*
+!DuoNotes.xcodeproj/xcuserdata/billyking.xcuserdatad/xcschemes/xcschememanagement.plist
