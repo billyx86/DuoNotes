@@ -48,9 +48,12 @@ xcodebuild -project "DuoNotes.xcodeproj" \
   build
 ```
 
-## Tests & CI
+## Limitations / Roadmap
 
-There is currently no automated test target in the project, and no CI workflow — the project is a new-format `.xcodeproj` (`project.xcproj`) targeting iOS/iPadOS 27.2, which the `macos-latest` runner (Xcode 26.6) cannot open. See issue #2 for the runner/Xcode-27 blocker.
+- **No test target:** The project currently contains only the `DuoNotes` app target (SwiftUI + SwiftData) and has no automated test target.
+- **No CI workflow:** The project uses a new-format `.xcodeproj` (`DuoNotes.xcodeproj/project.xcproj`) targeting iOS/iPadOS 27.2, which `macos-latest` (Xcode 26.6) cannot open; see issue #2 for the runner/Xcode-27 blocker.
+- **No licence:** No licence is specified for this repository — this is a deliberate owner decision and is not added by tooling.
+- **Xcode user state in `.gitignore`:** `.gitignore` tracks only `DuoNotes.xcodeproj/xcuserdata/billyking.xcuserdatad/xcschemes/xcschememanagement.plist`; everything else under `xcuserdata/` is ignored.
 
 ## Privacy
 
